@@ -1,10 +1,10 @@
 # Course coupon operations
 
-The four Udemy courses use the paid code `25OFF_TG_NOV_2026`. Each code is a separate coupon on each course. All four November paid coupons were created and verified enabled on November 5, 2026, at USD 149.99, with unlimited redemptions.
+The four Udemy courses use the paid code `25OFF_TG_DEC_2026`. Each code is a separate coupon on each course. All four December paid coupons were created and verified enabled on December 5, 2026, at USD 149.99, with unlimited redemptions.
 
-`course-offers.json` records the course IDs, canonical slugs, prices, and actual expiration timestamps. The November paid offers expire on December 6, 2026: IRD at 3:08 p.m. Eastern, MBS/ABS and FRTB at 3:09 p.m., and VaR at 3:10 p.m. These are 31-day offers, independent of calendar month-end.
+`course-offers.json` records the course IDs, canonical slugs, prices, and actual expiration timestamps. The December paid offers expire on January 5, 2027: IRD at 8:45 p.m. Eastern, MBS/ABS and FRTB at 8:46 p.m., and VaR at 8:47 p.m. These are 31-day offers, independent of calendar month-end. January 6, 2027 was not attainable with a December 5 start: Udemy caps Custom price coupons at 31 days. The November paid coupons (25OFF_TG_NOV_2026) were left enabled and expire December 6, 2026 at 3:08–3:10 p.m. Eastern.
 
-Existing `FREE_TG_OCT_2026` coupons were preserved and verified enabled. They expire on November 6, 2026, at 12:41–12:43 a.m. Eastern; individual timestamps are recorded as `free_expires_at`. No November FREE coupons were created or advertised. Paid and FREE codes may therefore have different month suffixes. The release report records the Git revisions, production backup, deployment status, and live verification results for this rollover.
+December FREE coupons (`FREE_TG_DEC_2026`, Free: Targeted, 100 redemptions each) were created and verified enabled on December 5, 2026, on all four courses. They expire on January 5, 2027: IRD at 8:49 p.m. Eastern, MBS/ABS at 8:50 p.m., FRTB at 8:51 p.m., and VaR at 8:52 p.m.; individual timestamps are recorded as `free_expires_at`. Standing rule from Tim (December 5, 2026): always create a new FREE coupon on every monthly rollover, alongside the paid one. The previous FREE coupons (`FREE_TG_OCT_2026`, expired November 6, 2026, 0/100 redemptions) were left untouched. No November FREE coupons were created. The release report records the Git revisions, production backup, deployment status, and live verification results for this rollover.
 
 From the common website parent folder, validate the source:
 
@@ -18,11 +18,11 @@ python3 landing_page_tglauner.com/scripts/check_production_links.py --report lan
 For the next monthly rollover, first inspect Udemy's existing coupons and allocations for all four course IDs. Reuse an existing matching enabled coupon. Create coupons only when requested, and verify the final code, price, and timezone-aware expiry on each course.
 
 ```bash
-coupon-rollover OCT_2026 NOV_2026 --paid-prefix 25OFF_TG --preview
-coupon-rollover OCT_2026 NOV_2026 --paid-prefix 25OFF_TG
+coupon-rollover NOV_2026 DEC_2026 --paid-prefix 25OFF_TG --preview
+coupon-rollover NOV_2026 DEC_2026 --paid-prefix 25OFF_TG
 ```
 
-The generic helper rolls both paid and FREE suffixes. For a paid-only rollover, apply only paid-code changes and preserve the verified FREE code, its timestamps, helper examples, and historical release notes.
+The generic helper rolls both paid and FREE suffixes. From December 2026 the standing rule is to roll both: create a new FREE coupon each month alongside the paid one (see above).
 
 Update the readable month labels, `course-offers.json` expiry values, and each course body's `data-offer-deadline` from the verified Udemy tables. These are intentionally not inferred from the code name. The source validator checks that pages and metadata agree.
 
